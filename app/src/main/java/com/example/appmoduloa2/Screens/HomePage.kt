@@ -1,6 +1,7 @@
 package com.example.appmoduloa2.Screens
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,13 +26,17 @@ import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -50,11 +56,38 @@ import com.example.appmoduloa2.Attraction
 import com.example.appmoduloa2.baseAttractions
 import com.example.appmoduloa2.navigation.NavigationController
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomePage(navCtrl: NavigationController) {
     var text by remember { mutableStateOf("") }
 
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
+        state = rememberTopAppBarState()
+    )
+
     Scaffold(
+        modifier = Modifier
+            .fillMaxSize()
+            // 2. Обязательно связываем скролл экрана с панелью
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
+
+        topBar = {
+            // 3. Используем именно LargeTopAppBar (или MediumTopAppBar)
+            LargeTopAppBar(
+                title = {
+                    Column() {
+                        Text("Welcome to ", fontSize = 50.sp, )
+                        Row() {
+                            Text("France", color = Color(0xFFFFA726), fontSize = 50.sp)
+                            Text("!", fontSize = 50.sp)
+                        }
+                    }
+
+                },
+                scrollBehavior = scrollBehavior,
+                expandedHeight = 220.dp
+            )
+        },
         bottomBar = {
             NavigationBar(
                 containerColor = Color.White,
@@ -74,7 +107,7 @@ fun HomePage(navCtrl: NavigationController) {
                 )
                 NavigationBarItem(
                     selected = false,
-                    onClick = { navCtrl.navigateTo(Screens.AccountPage) },
+                    onClick = { navCtrl.navigateTo(Screens.AccountPage_1) },
                     label = { Text("Account") },
                     icon = { Icon(Icons.Default.AccountCircle, contentDescription = "Профиль") }
                 )
@@ -86,16 +119,18 @@ fun HomePage(navCtrl: NavigationController) {
                 .fillMaxSize()
                 .padding(padding)
                 .padding(horizontal = 24.dp)
+                .background(Color(0xFFF3F3F3))
+
         ) {
 
 
-            Column() {
-                Text("Welcome to ", fontSize = 50.sp)
-                Row() {
-                    Text("France", color = Color(0xFFFFA726), fontSize = 50.sp)
-                    Text("!", fontSize = 50.sp)
-                }
-            }
+//            Column() {
+//                Text("Welcome to ", fontSize = 50.sp)
+//                Row() {
+//                    Text("France", color = Color(0xFFFFA726), fontSize = 50.sp)
+//                    Text("!", fontSize = 50.sp)
+//                }
+//            }
 
             Spacer(modifier = Modifier.height(10.dp))
 

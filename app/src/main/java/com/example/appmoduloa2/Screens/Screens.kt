@@ -3,11 +3,8 @@ package com.example.appmoduloa2.Screens
 enum class Screens {
     HomePage,
     AttractionsPage,
-//    AttractionDetailPage,
-    AccountPage,
-//
-//    Sign_inPage,
-//    Sign_upPage,
-//
-//    MessagePage
+    AccountPage_1,
+    AccountPage_2,
+    Sign_InUp_Page,
+    MessagePage
 }
